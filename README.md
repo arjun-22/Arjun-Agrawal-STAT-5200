@@ -2,7 +2,7 @@
 
 ## Scope
 
-Reproduce the paper's **four baseline regressions (Table 3)** and **two central moderation regressions (Table 6)** using the authors' publicly released, cleaned firm-year data. 
+Reproduce the paper's four baseline regressions (Table 3) and two central moderation regressions (Table 6) using the authors' publicly released, cleaned firm-year data. 
 
 ## Files
 
@@ -10,8 +10,8 @@ Reproduce the paper's **four baseline regressions (Table 3)** and **two central 
 |---|---|
 | `data/data.csv` | Author-released cleaned data: 24,425 firm-year observations, 3,120 firms, 2010–2023 |
 | `replicate.py` | Replication script: independently estimates the six regressions |
-| `results/table3.csv` | Published versus replicated coefficients, standard errors, R² and N |
-| `results/table6.csv` | Published versus replicated DIT×GOV and DIT×EPU interaction estimates, SE and N |
+| `results/table3.csv` | Published versus replicated coefficients, standard errors, R², and N |
+| `results/table6.csv` | Published versus replicated DIT×GOV and DIT×EPU interaction estimates, SE, and N |
 | `STAT5200_Replication.pptx` | Presentation |
 
 ## Run
@@ -29,9 +29,9 @@ The script creates or overwrites only the two comparison CSV files in `results/`
 
 - **Table 3:** OLS of Tobin's Q (`TBQ`) on the rescaled DIT index (`10×DIT`). The four columns progressively add firm characteristics, financial fundamentals, and governance variables. The first model uses heteroskedasticity-robust standard errors; the remaining models absorb industry and province-by-year fixed effects (year effects are nested) and cluster standard errors by city.
 - **Table 6:** Interaction regressions follow the authors' specifications, including the distinct control variables and fixed effects in each column. DIT is scaled by 10 and GOV by 100, then centered before forming interactions. Table 6, column (1), absorbs year and industry effects; column (2) absorbs industry effects. Both cluster by city.
-- **Implementation:** OLS using NumPy; additive fixed effects removed by iterative group demeaning; sandwich standard errors with finite-sample corrections. All regressions use the authors' cleaned `data.csv.`
+- **Implementation:** OLS using NumPy; additive fixed effects removed by iterative group demeaning; sandwich standard errors with finite-sample corrections. All regressions use the authors' cleaned `data.csv`.
 
-## Replication results
+## Replication Results
 
 | Estimate | Published | Replicated | N |
 |---|---:|---:|---:|
@@ -42,12 +42,12 @@ The script creates or overwrites only the two comparison CSV files in `results/`
 | Table 6, column (1): DIT × GOV | 0.002 | 0.001900 | 21,452 |
 | Table 6, column (2): DIT × EPU | -0.126 | -0.126182 | 24,425 |
 
-The standard errors also agree with the reported precision; see `results/` for the numeric comparison
+The standard errors also agree with the reported precision; see `results/` for the numeric comparison.
 
-## Interpretation and limitations
+## Interpretation and Limitations
 
-Reproducing the estimates verifies that the published calculations are recoverable from the released cleaned dataset. It does not validate the authors's causal interpretation of their findings; reverse causality and omitted variables remain relevant concerns.
+Reproducing the estimates verifies that the published calculations are recoverable from the released cleaned dataset. It does not validate the authors' causal interpretation of their findings; reverse causality and omitted variables remain relevant concerns.
 
-## Data attribution
+## Data Attribution
 
-Authors' official replication package: Xie, Wu, Tong and Chen (2026), “Replication: How Digital Intelligence Transformation Creates Firm Value: A Real Options Perspective (Original data),” Mendeley Data, version 5, https://data.mendeley.com/datasets/tcjrrk59s2/5. 
+Authors' official replication package: Xie, Wu, Tong, and Chen (2026), “Replication: How Digital Intelligence Transformation Creates Firm Value: A Real Options Perspective (Original data),” Mendeley Data, version 5, https://data.mendeley.com/datasets/tcjrrk59s2/5. 
