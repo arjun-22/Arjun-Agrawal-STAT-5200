@@ -29,7 +29,7 @@ The script creates or overwrites only the two comparison CSV files in `results/`
 
 - **Table 3:** OLS of Tobin's Q (`TBQ`) on the rescaled DIT index (`10×DIT`). The four columns progressively add firm characteristics, financial fundamentals, and governance variables. The first model uses heteroskedasticity-robust standard errors; the remaining models absorb industry and province-by-year fixed effects (year effects are nested) and cluster standard errors by city.
 - **Table 6:** Interaction regressions follow the authors' specifications, including the distinct control variables and fixed effects in each column. DIT is scaled by 10 and GOV by 100, then centered before forming interactions. Table 6, column (1), absorbs year and industry effects; column (2) absorbs industry effects. Both cluster by city.
-- **Implementation:** OLS using NumPy; additive fixed effects removed by iterative group demeaning; sandwich standard errors with finite-sample corrections. All regressions use the authors' cleaned `data.csv.`
+- **Implementation:** OLS using NumPy; additive fixed effects removed by iterative group demeaning; sandwich standard errors with finite-sample corrections. All regressions use the authors' cleaned `data.csv`.
 
 ## Replication Results
 
@@ -42,11 +42,11 @@ The script creates or overwrites only the two comparison CSV files in `results/`
 | Table 6, column (1): DIT × GOV | 0.002 | 0.001900 | 21,452 |
 | Table 6, column (2): DIT × EPU | -0.126 | -0.126182 | 24,425 |
 
-The standard errors also agree with the reported precision; see `results/` for the numeric comparison
+The standard errors also agree with the reported precision; see `results/` for the numeric comparison.
 
 ## Interpretation and Limitations
 
-Reproducing the estimates verifies that the published calculations are recoverable from the released cleaned dataset. It does not validate the authors's causal interpretation of their findings; reverse causality and omitted variables remain relevant concerns.
+Reproducing the estimates verifies that the published calculations are recoverable from the released cleaned dataset. It does not validate the authors' causal interpretation of their findings; reverse causality and omitted variables remain relevant concerns.
 
 ## Data Attribution
 
