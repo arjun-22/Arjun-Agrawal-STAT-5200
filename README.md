@@ -10,8 +10,8 @@ Reproduce the paper's four baseline regressions (Table 3) and two central modera
 |---|---|
 | `data/data.csv` | Author-released cleaned data: 24,425 firm-year observations, 3,120 firms, 2010–2023 |
 | `replicate.py` | Replication script: independently estimates the six regressions |
-| `results/table3.csv` | Published versus replicated coefficients, standard errors, R² and N |
-| `results/table6.csv` | Published versus replicated DIT×GOV and DIT×EPU interaction estimates, SE and N |
+| `results/table3.csv` | Published versus replicated coefficients, standard errors, R², and N |
+| `results/table6.csv` | Published versus replicated DIT×GOV and DIT×EPU interaction estimates, SE, and N |
 | `STAT5200_Replication.pptx` | Presentation |
 
 ## Run
@@ -50,4 +50,4 @@ Reproducing the estimates verifies that the published calculations are recoverab
 
 ## Data Attribution
 
-Authors' official replication package: Xie, Wu, Tong and Chen (2026), “Replication: How Digital Intelligence Transformation Creates Firm Value: A Real Options Perspective (Original data),” Mendeley Data, version 5, https://data.mendeley.com/datasets/tcjrrk59s2/5. 
+Authors' official replication package: Xie, Wu, Tong, and Chen (2026), “Replication: How Digital Intelligence Transformation Creates Firm Value: A Real Options Perspective (Original data),” Mendeley Data, version 5, https://data.mendeley.com/datasets/tcjrrk59s2/5. 
