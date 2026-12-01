@@ -12,7 +12,7 @@ Reproduce the paper's four baseline regressions (Table 3) and two central modera
 | `replicate.py` | Replication script: independently estimates the six regressions |
 | `results/table3.csv` | Published versus replicated coefficients, standard errors, R², and N |
 | `results/table6.csv` | Published versus replicated DIT×GOV and DIT×EPU interaction estimates, SE, and N |
-| `STAT5200_Replication.pptx` | Presentation |
+| `presentation.pptx` | Presentation |
 
 ## Run
 
