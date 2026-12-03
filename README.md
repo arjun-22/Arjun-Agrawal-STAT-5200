@@ -1,5 +1,3 @@
-Xie et al. (2026) Replication and Firm-Size Extension
-
 **Paper:** Xie, Chengxing, Liang Wu, Zhijie Tong, and Yu Chen. 2026. “How Digital Intelligence Transformation Creates Firm Value: A Real Options Perspective.” *Economic Modelling* 163: 107695. DOI: [10.1016/j.econmod.2026.107695](https://doi.org/10.1016/j.econmod.2026.107695).
 
 ## Scope
