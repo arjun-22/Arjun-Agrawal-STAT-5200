@@ -1,8 +1,4 @@
-"""Reproduce Xie et al. (2026), Tables 3 and 6 using their cleaned data.
-
-Run: python replicate.py
-Output: results/table3.csv and results/table6.csv
-"""
+"""Replicate Xie et al. (2026), Tables 3 and 6."""
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -13,7 +9,7 @@ OUT = ROOT / "results"
 
 
 def remove_fixed_effects(values, groups):
-    """Residualization by iterative group demeaning."""
+    """Remove fixed effects by iterative demeaning."""
     result = values.copy().astype(float)
     for _ in range(1000):
         previous = result.copy()
@@ -28,7 +24,7 @@ def remove_fixed_effects(values, groups):
 
 
 def regress(data, variables, fixed_effects, city_clustered=True):
-    """OLS, HC1, or CR1 city-clustered standard errors, and fixed effects."""
+    """Fit OLS with robust or city-clustered standard errors."""
     columns = list(dict.fromkeys(["TBQ", *variables, *fixed_effects, "City"]))
     d = data[columns].dropna()
     y = d["TBQ"].to_numpy(float)
@@ -40,7 +36,7 @@ def regress(data, variables, fixed_effects, city_clustered=True):
     if groups:
         transformed = remove_fixed_effects(np.column_stack([y, X]), groups)
         yy, xx = transformed[:, 0], transformed[:, 1:]
-        # Fixed-effect category groups in this dataset are connected.
+        # Fixed-effect groups are connected.
         fe_rank = sum(len(np.unique(g)) for g in groups) - (len(groups) - 1)
         index = 0
     else:
@@ -76,7 +72,7 @@ def main():
     data["DIT10"] = data["DIT"] * 10
     data["ProvinceYear"] = data["Province"].astype(str) + "_" + data["Year"].astype(str)
 
-    # Table 3: baseline OLS. Year effects are nested in ProvinceYear.
+    # Table 3
     base = ["Age", "Size"]
     specifications = [
         (["DIT10"], [], False),
@@ -96,8 +92,7 @@ def main():
                        "Published_R2": paper_r2, "Replicated_R2": result["R2"],
                        "N": result["N"]})
 
-    # Table 6 uses different control sets and fixed effects from Table 3.
-    # In authors' Moderating_data.dta, DIT is multiplied by 10 and GOV by 100.
+    # Table 6
     data["cDIT"] = data["DIT10"] - data["DIT10"].mean()
     data["cGOV"] = 100 * (data["GOV"] - data["GOV"].mean())
     data["cEPU"] = data["EPU"] - data["EPU"].mean()
@@ -118,7 +113,7 @@ def main():
                        "N": result["N"]})
 
     OUT.mkdir(exist_ok=True)
-    for name, rows in [("table3.csv", table3), ("table6.csv", table6)]:
+    for name, rows in [("replication_table3.csv", table3), ("replication_table6.csv", table6)]:
         table = pd.DataFrame(rows)
         table.to_csv(OUT / name, index=False, float_format="%.6f")
         print(f"\n{name}\n{table.to_string(index=False, float_format=lambda v: f'{v:.6f}')}")
